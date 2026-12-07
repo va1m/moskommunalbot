@@ -89,7 +89,8 @@ class ResultsStateProcessorTest {
             + "Цены взяты из следующих источников:\n"
             + "- [МосВодоКанал](https://www.mos.ru/upload/documents/docs/4677/Prikazot16122025_DPR-TR-334_25-ghvb2.pdf)\n"
             + "- [МОЭК](https://www.mos.ru/upload/documents/docs/9077/Prikazot15122025_DPR-TR-316_25-ikuj8.pdf)\n"
-            + "- [МосЭнергоСбыт](https://www.mos.ru/upload/documents/docs/5117/Prikazot24122025_DPR-TR-407_25-ghvb1.pdf)\n"
+            + "- Электричество: [2026](https://www.mos.ru/upload/documents/docs/5117/Prikazot24122025_DPR-TR-407_25-ghvb1.pdf), "
+            + "[2027](https://www.mos.ru/upload/documents/docs/9965/Prikazot30112026_DPR-TR-261_26-uqhz9.pdf)\n"
             + "\n"
             + "Для начала нового расчета наберите /new.";
 
@@ -103,7 +104,9 @@ class ResultsStateProcessorTest {
         "2026-09-30, 01.01.2026, 66.87, 635.42, 157.44, 7.28, 867.01",
         "2026-10-01, 01.10.2026, 73.79, 755.60, 180.72, 8.46, 1018.57",
         "2026-10-16, 01.10.2026, 73.79, 755.60, 180.72, 8.46, 1018.57",
-        "2026-12-31, 01.10.2026, 73.79, 755.60, 180.72, 8.46, 1018.57"
+        "2026-12-31, 01.10.2026, 73.79, 755.60, 180.72, 8.46, 1018.57",
+        "2027-01-01, 01.01.2027, 73.79, 755.60, 180.72, 8.46, 1018.57",
+        "2027-07-01, 01.07.2027, 76.74, 803.44, 187.95, 9.60, 1077.73"
     })
     void shouldCalculateWithApprovedTariffs(LocalDate date, String since, String coldWaterAmount,
         String hotWaterAmount, String wastewaterAmount, String electricityAmount, String totalAmount) {
