@@ -20,10 +20,14 @@ class ElectricityPricesProviderTest {
         "2026-09-30, 728",
         "2026-10-01, 846",
         "2026-10-16, 846",
-        "2026-12-31, 846"
+        "2026-12-31, 846",
+        "2027-01-01, 846",
+        "2027-06-30, 846",
+        "2027-07-01, 960",
+        "2027-12-31, 960"
     })
     void shouldProvideApprovedSingleRateElectricStoveTariff(LocalDate date, int expectedKopecks) {
-        // Order ДПР-ТР-407/25, appendix 1, rows 2.1 and 3.1 (VAT included).
+        // Orders ДПР-ТР-407/25 and ДПР-ТР-261/26, appendix 1, rows 2.1 and 3.1 (VAT included).
         assertThat(Stream.of(provider.provide())
             .filter(price -> !date.isBefore(price.getSince()) && !date.isAfter(price.getTill())))
             .singleElement()
