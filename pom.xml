@@ -22,7 +22,7 @@
     <logback.version>1.6.8</logback.version>
     <janino.version>3.1.12</janino.version>
     <assertj.version>3.27.7</assertj.version>
-    <sqlite.version>3.53.4.0</sqlite.version>
+    <sqlite.version>3.55.0.0</sqlite.version>
     <hikaricp.version>7.1.0</hikaricp.version>
     <jackson.version>2.16.1</jackson.version>
     <activation.version>2.1.0</activation.version>
