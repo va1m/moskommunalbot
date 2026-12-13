@@ -1,34 +1,69 @@
 name: Deploy to Fly.io
 
 on:
-  pull_request_target:
+  push:
     branches: [main]
-    types: [closed]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: moskommunalbot-production
-  cancel-in-progress: false
-
 jobs:
+  verify-merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      deploy: ${{ steps.verify.outputs.deploy }}
+    steps:
+      - name: Confirm this commit is a PR merge into main
+        id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo 'deploy=false' >> "$GITHUB_OUTPUT"
+          [[ "$GITHUB_REF" == "refs/heads/main" ]] || exit 0
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # GitHub can take a moment to index commit-to-PR associations.
+          for attempt in 1 2 3 4; do
+            prs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls")
+            if jq -se --arg sha "$GITHUB_SHA" 'add | any(.merged_at != null and .base.ref == "main" and .merge_commit_sha == $sha)' <<< "$prs" >/dev/null; then
+              echo 'deploy=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [[ "$attempt" != 4 ]]; then sleep 5; fi
+          done
+          echo 'Not a merged pull request. Skipping deployment.'
+
   deploy:
-    if: >-
-      github.event.pull_request.merged == true ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    needs: verify-merge
+    if: needs.verify-merge.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: moskommunalbot-production
+      cancel-in-progress: false
     steps:
-      # This job has a production secret. Never check out a PR head here.
-      # Use the current main tip so queued runs cannot roll production back.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: refs/heads/main
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: superfly/flyctl-actions/setup-flyctl@bbcd1a56a152a17ba6a0f72011ea586b7364cbaa
       - name: Build, test, and deploy to the existing bot
-        run: flyctl deploy --app moskommunalbot --config fly.toml --local-only --ha=false --no-public-ips --yes
+        shell: bash
+        run: |
+          current=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo 'A newer commit is on main. Skipping this older deployment.'
+            exit 0
+          fi
+          flyctl deploy --app moskommunalbot --config fly.toml --local-only --ha=false --no-public-ips --yes
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
