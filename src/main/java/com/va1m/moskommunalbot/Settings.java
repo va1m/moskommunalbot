@@ -20,7 +20,10 @@ public class Settings {
      * @throws IllegalStateException if the token is not found
      */
     public String getToken() {
-        final var token = System.getProperty("token");
+        var token = System.getProperty("token");
+        if (token == null) {
+            token = System.getenv("TELEGRAM_BOT_TOKEN");
+        }
         if (token == null) {
             throw new IllegalStateException("Token is not found. "
                 + "Please set it up in the system property 'token'.");
