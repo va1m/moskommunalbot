@@ -29,7 +29,7 @@
     <guava.version>31.1-jre</guava.version>
     <commons-codec.version>1.16.0</commons-codec.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
-    <maven-dependency-plugin.version>3.9.0</maven-dependency-plugin.version>
+    <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
     <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
     <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
     <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
