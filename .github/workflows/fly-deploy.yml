@@ -4,6 +4,7 @@ on:
   pull_request_target:
     branches: [main]
     types: [closed]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,7 +15,9 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.pull_request.merged == true
+    if: >-
+      github.event.pull_request.merged == true ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
