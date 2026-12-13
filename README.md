@@ -5,7 +5,7 @@ A telegram bot calculating communal expenses for hot, cold
 
 ## Requirements
 
-* JDK17 - OpenJDK HotSpot, for example.
+* JDK 25 (for example, Eclipse Temurin).
 * Postgres database - See `src/main/sql/create-tables.sql` script 
   to create mandatory tables.
   Put connection URL in `dburl` system property.
