@@ -1,0 +1,15 @@
+app = "moskommunalbot"
+primary_region = "fra"
+
+[build]
+
+[[mounts]]
+  source = "bot_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+[[restart]]
+  policy = "always"
