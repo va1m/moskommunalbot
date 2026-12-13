@@ -48,25 +48,32 @@ public class InteractionService {
     public InteractionMessage processState(long chatId, String input) {
 
         try {
-            final var calculation = calculationDao.read(chatId)
-                .orElseGet(() -> {
-                    final var newInteractionContext = new Calculation();
-                    newInteractionContext.setState(State.START);
-                    return newInteractionContext;
-                });
+            var calculation = calculationDao.read(chatId)
+                .orElseGet(() -> new Calculation().setState(State.START));
+
+            if ("/new".equals(input.strip())) {
+                // Restart before the current step can treat the command as a meter reading or a reuse answer.
+                calculation = new Calculation()
+                    .setState(State.START)
+                    .setPreviousReadings(calculation.getPreviousReadings());
+            } else {
+                stateProcessors.get(calculation.getState()).processAnswer(input, calculation);
+            }
 
             var state = calculation.getState();
-            stateProcessors.get(state).processAnswer(input, calculation);
-
             InteractionMessage interactionMessage;
             do {
                 state = STATE_MACHINE.get(state);
                 calculation.setState(state);
-                calculationDao.write(chatId, calculation);
-
                 interactionMessage = stateProcessors.get(state).buildMessageForUser(calculation);
-
             } while (interactionMessage == null);
+
+            // Save the completed snapshot only if we could actually build the results.
+            if (state == State.SHOWING_RESULTS) {
+                calculationDao.writeCompleted(chatId, calculation);
+            } else {
+                calculationDao.write(chatId, calculation);
+            }
             return interactionMessage;
 
         } catch (InvalidInputException iie) {

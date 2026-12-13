@@ -15,9 +15,8 @@ public class UseLastMetersStateProcessor implements StateProcessor {
     @Override
     public InteractionMessage buildMessageForUser(Calculation calculation) {
 
-        if (calculation.getCurrentColdWaterMeters() == null
-            || calculation.getCurrentHotWaterMeters() == null
-            || calculation.getCurrentElectricityMeters() == null) {
+        final var previous = calculation.getPreviousReadings();
+        if (previous == null) {
             return null;
         }
 
@@ -30,9 +29,9 @@ public class UseLastMetersStateProcessor implements StateProcessor {
             """;
 
         final var text = String.format(template,
-            calculation.getCurrentColdWaterMeters() / 1000.0D,
-            calculation.getCurrentHotWaterMeters() / 1000.0D,
-            calculation.getCurrentElectricityMeters() / 10.0D);
+            previous.coldWater() / 1000.0D,
+            previous.hotWater() / 1000.0D,
+            previous.electricity() / 10.0D);
 
         return InteractionMessage.of(text, new String[]{"Да", "Нет"});
     }
@@ -42,10 +41,11 @@ public class UseLastMetersStateProcessor implements StateProcessor {
         calculation.setLastColdWaterMeters(null);
         calculation.setLastHotWaterMeters(null);
         calculation.setLastElectricityMeters(null);
-        if ("да".equalsIgnoreCase(input) || "yes".equalsIgnoreCase(input)) {
-            calculation.setLastColdWaterMeters(calculation.getCurrentColdWaterMeters());
-            calculation.setLastHotWaterMeters(calculation.getCurrentHotWaterMeters());
-            calculation.setLastElectricityMeters(calculation.getCurrentElectricityMeters());
+        final var previous = calculation.getPreviousReadings();
+        if (previous != null && ("да".equalsIgnoreCase(input) || "yes".equalsIgnoreCase(input))) {
+            calculation.setLastColdWaterMeters(previous.coldWater());
+            calculation.setLastHotWaterMeters(previous.hotWater());
+            calculation.setLastElectricityMeters(previous.electricity());
         }
         calculation.setCurrentColdWaterMeters(null);
         calculation.setCurrentHotWaterMeters(null);
