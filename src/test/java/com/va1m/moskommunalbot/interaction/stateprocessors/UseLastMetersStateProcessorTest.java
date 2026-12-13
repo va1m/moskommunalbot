@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.va1m.moskommunalbot.model.InteractionMessage;
 import com.va1m.moskommunalbot.model.Calculation;
+import com.va1m.moskommunalbot.model.MeterReadings;
 import com.va1m.moskommunalbot.model.State;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -22,11 +23,12 @@ class UseLastMetersStateProcessorTest {
     @Test
     void buildMessageForUser() {
         final var calculation = new Calculation()
-            .setCurrentColdWaterMeters(100)
+            .setPreviousReadings(new MeterReadings(100, 200, 3000))
+            .setCurrentColdWaterMeters(900)
             .setLastColdWaterMeters(150)
-            .setCurrentHotWaterMeters(200)
+            .setCurrentHotWaterMeters(900)
             .setLastHotWaterMeters(250)
-            .setCurrentElectricityMeters(3000)
+            .setCurrentElectricityMeters(9000)
             .setLastElectricityMeters(3500);
 
         final var interactionMessage = STATE_PROCESSOR.buildMessageForUser(calculation);
@@ -56,16 +58,18 @@ class UseLastMetersStateProcessorTest {
     })
     void processAnswerWithYes(String input) {
         final var calculation = new Calculation()
-            .setCurrentColdWaterMeters(100)
+            .setPreviousReadings(new MeterReadings(100, 200, 3000))
+            .setCurrentColdWaterMeters(900)
             .setLastColdWaterMeters(150)
-            .setCurrentHotWaterMeters(200)
+            .setCurrentHotWaterMeters(900)
             .setLastHotWaterMeters(250)
-            .setCurrentElectricityMeters(3000)
+            .setCurrentElectricityMeters(9000)
             .setLastElectricityMeters(3500);
 
         STATE_PROCESSOR.processAnswer(input, calculation);
 
         final var expected = new Calculation()
+            .setPreviousReadings(new MeterReadings(100, 200, 3000))
             .setLastColdWaterMeters(100)
             .setLastHotWaterMeters(200)
             .setLastElectricityMeters(3000);
@@ -78,16 +82,18 @@ class UseLastMetersStateProcessorTest {
     @Test
     void processAnswerWithNo() {
         final var calculation = new Calculation()
-            .setCurrentColdWaterMeters(100)
+            .setPreviousReadings(new MeterReadings(100, 200, 3000))
+            .setCurrentColdWaterMeters(900)
             .setLastColdWaterMeters(150)
-            .setCurrentHotWaterMeters(200)
+            .setCurrentHotWaterMeters(900)
             .setLastHotWaterMeters(250)
-            .setCurrentElectricityMeters(3000)
+            .setCurrentElectricityMeters(9000)
             .setLastElectricityMeters(3500);
 
         STATE_PROCESSOR.processAnswer("No", calculation);
 
-        final var expected = new Calculation();
+        final var expected = new Calculation()
+            .setPreviousReadings(new MeterReadings(100, 200, 3000));
 
         assertThat(calculation)
             .usingRecursiveComparison()

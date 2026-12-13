@@ -93,8 +93,9 @@ class InteractionServiceTest {
     void getReplyWithException() {
 
         when(firstStateProcessor.forState()).thenReturn(State.START);
-        when(secondStateProcessor.forState()).thenReturn(State.LAST_COLD_WATER_METERS);
+        when(secondStateProcessor.forState()).thenReturn(State.USE_LAST_METERS);
 
+        when(secondStateProcessor.buildMessageForUser(any())).thenReturn(InteractionMessage.of("Enter readings"));
         doThrow(IllegalStateException.class)
             .when(calculationDao).write(anyLong(), any());
 
