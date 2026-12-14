@@ -23,7 +23,9 @@ class HotWaterPricesProviderTest {
         "2026-09-30, 31771",
         "2026-10-01, 37780",
         "2026-10-16, 37780",
-        "2026-12-31, 37780",
+        "2026-11-30, 37780",
+        "2026-12-01, 38475",
+        "2026-12-31, 38475",
         "2027-01-01, 37780",
         "2027-06-30, 37780",
         "2027-07-01, 40172",
@@ -34,7 +36,7 @@ class HotWaterPricesProviderTest {
         "2028-12-31, 42482"
     })
     void shouldProvideApprovedResidentialTariff(LocalDate date, int expectedKopecks) {
-        // Order ДПР-ТР-316/25, appendix, row 1, residential column (VAT included).
+        // Order ДПР-ТР-241/26, appendix, row 1, residential column (VAT included).
         assertThat(Stream.of(provider.provide())
             .filter(price -> !date.isBefore(price.getSince()) && !date.isAfter(price.getTill())))
             .singleElement()
