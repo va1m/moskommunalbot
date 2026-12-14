@@ -10,12 +10,12 @@ import javax.inject.Inject;
 /**
  * Provides residential wastewater disposal prices for АО «Мосводоканал» consumers, including СВАО.
  * <p>
- * Moscow Department of Economic Policy and Development order № ДПР-ТР-334/25 of 16.12.2025,
- * effective 01.01.2026, amends order № ДПР-ТР-290/23 of 15.12.2023.
- * Appendix № 4 (replacing appendix № 5), row 1, «Население (с учётом НДС)», PDF page 7.
+ * Moscow Department of Economic Policy and Development order № ДПР-ТР-234/26 of 27.11.2026,
+ * effective 01.12.2026 (revised rates for 1–31 December 2026), amends order № ДПР-ТР-290/23 of 15.12.2023.
+ * Appendix № 4 (replacing appendix № 5), row 1, «Население (с учётом НДС)».
  * Prices include VAT and are stored in kopecks per m³.
  *
- * @see <a href="https://www.mos.ru/upload/documents/docs/4677/Prikazot16122025_DPR-TR-334_25-ghvb2.pdf">Official tariff order (PDF)</a>
+ * @see <a href="https://www.mos.ru/upload/documents/docs/2391/Prikazot27112026_DPR-TR-234_26-fwer1.pdf">Official tariff order (PDF)</a>
  */
 @Reusable
 public class WaterDisposingPricesProvider {
@@ -28,7 +28,8 @@ public class WaterDisposingPricesProvider {
         Price.of(LocalDate.of(2024, 7, 1), LocalDate.of(2025, 6, 30), 4591),
         Price.of(LocalDate.of(2025, 7, 1), LocalDate.of(2025, 12, 31), 5162),
         Price.of(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 9, 30), 5248),
-        Price.of(LocalDate.of(2026, 10, 1), LocalDate.of(2026, 12, 31), 6024),
+        Price.of(LocalDate.of(2026, 10, 1), LocalDate.of(2026, 11, 30), 6024),
+        Price.of(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31), 6235),
         Price.of(LocalDate.of(2027, 1, 1), LocalDate.of(2027, 6, 30), 6024),
         Price.of(LocalDate.of(2027, 7, 1), LocalDate.of(2027, 12, 31), 6265),
         Price.of(LocalDate.of(2028, 1, 1), LocalDate.of(2028, 6, 30), 6265),
