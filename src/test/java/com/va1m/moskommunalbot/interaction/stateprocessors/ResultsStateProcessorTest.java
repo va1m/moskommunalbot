@@ -21,6 +21,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /** Tests {@link ResultsStateProcessor} */
@@ -87,8 +88,10 @@ class ResultsStateProcessorTest {
             + "ВСЕГО: *8.61*₽\n"
             + "\n"
             + "Цены взяты из следующих источников:\n"
-            + "- [МосВодоКанал](https://www.mos.ru/upload/documents/docs/2391/Prikazot27112026_DPR-TR-234_26-fwer1.pdf)\n"
-            + "- [МОЭК](https://www.mos.ru/upload/documents/docs/8845/Prikazot27112026_DPR-TR-241_26-pzlq6.pdf)\n"
+            + "- МосВодоКанал: [2026](https://www.mos.ru/upload/documents/docs/2391/Prikazot27112026_DPR-TR-234_26-fwer1.pdf), "
+            + "[2027–2028](https://www.mos.ru/upload/documents/docs/826/Prikazot18122026_DPR-TR-419_26-lkja2.pdf)\n"
+            + "- МОЭК: [2026](https://www.mos.ru/upload/documents/docs/8845/Prikazot27112026_DPR-TR-241_26-pzlq6.pdf), "
+            + "[2027–2028](https://www.mos.ru/upload/documents/docs/4965/Prikazot18122026_DPR-TR-428_26-nbvz1.pdf)\n"
             + "- Электричество: [2026](https://www.mos.ru/upload/documents/docs/5117/Prikazot24122025_DPR-TR-407_25-ghvb1.pdf), "
             + "[2027](https://www.mos.ru/upload/documents/docs/9965/Prikazot30112026_DPR-TR-261_26-uqhz9.pdf)\n"
             + "\n"
@@ -101,17 +104,19 @@ class ResultsStateProcessorTest {
 
     @ParameterizedTest
     @CsvSource({
-        "2026-09-30, 01.01.2026, 66.87, 635.42, 157.44, 7.28, 867.01",
-        "2026-10-01, 01.10.2026, 73.79, 755.60, 180.72, 8.46, 1018.57",
-        "2026-10-16, 01.10.2026, 73.79, 755.60, 180.72, 8.46, 1018.57",
-        "2026-11-30, 01.10.2026, 73.79, 755.60, 180.72, 8.46, 1018.57",
-        "2026-12-01, 01.10.2026, 76.37, 769.50, 187.05, 8.46, 1041.38",
-        "2026-12-31, 01.10.2026, 76.37, 769.50, 187.05, 8.46, 1041.38",
-        "2027-01-01, 01.01.2027, 73.79, 755.60, 180.72, 8.46, 1018.57",
-        "2027-07-01, 01.07.2027, 76.74, 803.44, 187.95, 9.60, 1077.73"
+        "2026-09-30, 01.01.2026, 01.01.2026, 66.87, 317.71, 52.48, 7.28, 867.01",
+        "2026-10-01, 01.10.2026, 01.10.2026, 73.79, 377.80, 60.24, 8.46, 1018.57",
+        "2026-10-16, 01.10.2026, 01.10.2026, 73.79, 377.80, 60.24, 8.46, 1018.57",
+        "2026-11-30, 01.10.2026, 01.10.2026, 73.79, 377.80, 60.24, 8.46, 1018.57",
+        "2026-12-01, 01.12.2026, 01.10.2026, 76.37, 384.75, 62.35, 8.46, 1041.38",
+        "2026-12-31, 01.12.2026, 01.10.2026, 76.37, 384.75, 62.35, 8.46, 1041.38",
+        "2027-01-01, 01.01.2027, 01.01.2027, 76.37, 384.75, 62.35, 8.46, 1041.38",
+        "2027-06-30, 01.01.2027, 01.01.2027, 76.37, 384.75, 62.35, 8.46, 1041.38",
+        "2027-07-01, 01.07.2027, 01.07.2027, 81.86, 419.23, 66.77, 9.60, 1130.23",
+        "2027-12-31, 01.07.2027, 01.07.2027, 81.86, 419.23, 66.77, 9.60, 1130.23"
     })
-    void shouldCalculateWithApprovedTariffs(LocalDate date, String since, String coldWaterAmount,
-        String hotWaterAmount, String wastewaterAmount, String electricityAmount, String totalAmount) {
+    void shouldCalculateWithApprovedTariffs(LocalDate date, String waterSince, String electricitySince,
+        String coldWaterRate, String hotWaterRate, String wastewaterRate, String electricityAmount, String totalAmount) {
 
         final var calculation = Json.deserialize(
             "com/va1m/moskommunalbot/interaction/stateprocessors/interaction-context.json",
@@ -123,12 +128,21 @@ class ResultsStateProcessorTest {
         // The fixture consumes 1 m³ cold water, 2 m³ hot water, 3 m³ wastewater and 1 kWh.
         final var text = processor.buildMessageForUser(calculation).getText();
 
+        final var hotWaterAmount = new BigDecimal(hotWaterRate).multiply(BigDecimal.valueOf(2));
+        final var wastewaterAmount = new BigDecimal(wastewaterRate).multiply(BigDecimal.valueOf(3));
+
         assertThat(text).contains(
-            "- Холодная вода: *" + coldWaterAmount + "*₽",
-            "- Горячая вода: *" + hotWaterAmount + "*₽",
-            "- Водоотвод (канализация): *" + wastewaterAmount + "*₽",
+            "- Холодная вода: *" + coldWaterRate + "*₽\n"
+                + "101.000 - 100.000 = 1.000м³\n"
+                + "Тариф: " + coldWaterRate + "₽/м³ с " + waterSince,
+            "- Горячая вода: *" + hotWaterAmount + "*₽\n"
+                + "202.000 - 200.000 = 2.000м³\n"
+                + "Тариф: " + hotWaterRate + "₽/м³ с " + waterSince,
+            "- Водоотвод (канализация): *" + wastewaterAmount + "*₽\n"
+                + "1.000 + 2.000 = 3.000м³\n"
+                + "Тариф: " + wastewaterRate + "₽/м³ с " + waterSince,
             "- Электричество: *" + electricityAmount + "*₽",
-            "Тариф: " + electricityAmount + "₽/кВт·ч с " + since,
+            "Тариф: " + electricityAmount + "₽/кВт·ч с " + electricitySince,
             "ВСЕГО: *" + totalAmount + "*₽");
     }
 }

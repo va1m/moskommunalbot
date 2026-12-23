@@ -14,8 +14,11 @@ import javax.inject.Inject;
  * effective 01.12.2026 (revised rates for 1–31 December 2026), amends order № ДПР-ТР-290/23 of 15.12.2023.
  * Appendix № 4 (replacing appendix № 5), row 1, «Население (с учётом НДС)».
  * Prices include VAT and are stored in kopecks per m³.
+ * From 01.01.2027, order № ДПР-ТР-419/26 of 18.12.2026 revises the 2027–2028 rates.
+ * Appendix № 4 (replacing appendix № 5), row 1, residential column (VAT included), PDF page 8.
  *
- * @see <a href="https://www.mos.ru/upload/documents/docs/2391/Prikazot27112026_DPR-TR-234_26-fwer1.pdf">Official tariff order (PDF)</a>
+ * @see <a href="https://www.mos.ru/upload/documents/docs/2391/Prikazot27112026_DPR-TR-234_26-fwer1.pdf">December 2026 tariff order (PDF)</a>
+ * @see <a href="https://www.mos.ru/upload/documents/docs/826/Prikazot18122026_DPR-TR-419_26-lkja2.pdf">2027–2028 tariff order (PDF)</a>
  */
 @Reusable
 public class WaterDisposingPricesProvider {
@@ -30,10 +33,10 @@ public class WaterDisposingPricesProvider {
         Price.of(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 9, 30), 5248),
         Price.of(LocalDate.of(2026, 10, 1), LocalDate.of(2026, 11, 30), 6024),
         Price.of(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31), 6235),
-        Price.of(LocalDate.of(2027, 1, 1), LocalDate.of(2027, 6, 30), 6024),
-        Price.of(LocalDate.of(2027, 7, 1), LocalDate.of(2027, 12, 31), 6265),
-        Price.of(LocalDate.of(2028, 1, 1), LocalDate.of(2028, 6, 30), 6265),
-        Price.of(LocalDate.of(2028, 7, 1), LocalDate.of(2028, 12, 31), 6516),
+        Price.of(LocalDate.of(2027, 1, 1), LocalDate.of(2027, 6, 30), 6235),
+        Price.of(LocalDate.of(2027, 7, 1), LocalDate.of(2027, 12, 31), 6677),
+        Price.of(LocalDate.of(2028, 1, 1), LocalDate.of(2028, 6, 30), 6677),
+        Price.of(LocalDate.of(2028, 7, 1), LocalDate.of(2028, 12, 31), 6944),
     };
 
     @Inject
