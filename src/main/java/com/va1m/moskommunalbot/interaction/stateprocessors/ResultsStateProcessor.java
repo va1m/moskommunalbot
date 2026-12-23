@@ -101,8 +101,10 @@ public class ResultsStateProcessor implements StateProcessor {
             + consumedElectricityEntry.formattedText
             + formattedTotalAmount
             + "Цены взяты из следующих источников:\n"
-            + "- [МосВодоКанал](https://www.mos.ru/upload/documents/docs/2391/Prikazot27112026_DPR-TR-234_26-fwer1.pdf)\n"
-            + "- [МОЭК](https://www.mos.ru/upload/documents/docs/8845/Prikazot27112026_DPR-TR-241_26-pzlq6.pdf)\n"
+            + "- МосВодоКанал: [2026](https://www.mos.ru/upload/documents/docs/2391/Prikazot27112026_DPR-TR-234_26-fwer1.pdf), "
+            + "[2027–2028](https://www.mos.ru/upload/documents/docs/826/Prikazot18122026_DPR-TR-419_26-lkja2.pdf)\n"
+            + "- МОЭК: [2026](https://www.mos.ru/upload/documents/docs/8845/Prikazot27112026_DPR-TR-241_26-pzlq6.pdf), "
+            + "[2027–2028](https://www.mos.ru/upload/documents/docs/4965/Prikazot18122026_DPR-TR-428_26-nbvz1.pdf)\n"
             + "- Электричество: [2026](https://www.mos.ru/upload/documents/docs/5117/Prikazot24122025_DPR-TR-407_25-ghvb1.pdf), "
             + "[2027](https://www.mos.ru/upload/documents/docs/9965/Prikazot30112026_DPR-TR-261_26-uqhz9.pdf)\n"
             + "\n"

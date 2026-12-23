@@ -15,8 +15,11 @@ import javax.inject.Inject;
  * Its appendix (replacing appendix № 2), row 1, column «Население (с НДС)», PDF page 3,
  * covers all system types within the closed hot water supply system.
  * The published tariff is a single price per m³, including VAT, stored in kopecks per m³.
+ * From 01.01.2027, order № ДПР-ТР-428/26 of 18.12.2026 revises the 2027–2028 rates.
+ * Appendix replacing appendix № 2, row 1, residential column (VAT included), PDF page 3.
  *
- * @see <a href="https://www.mos.ru/upload/documents/docs/8845/Prikazot27112026_DPR-TR-241_26-pzlq6.pdf">Official tariff order (PDF)</a>
+ * @see <a href="https://www.mos.ru/upload/documents/docs/8845/Prikazot27112026_DPR-TR-241_26-pzlq6.pdf">December 2026 tariff order (PDF)</a>
+ * @see <a href="https://www.mos.ru/upload/documents/docs/4965/Prikazot18122026_DPR-TR-428_26-nbvz1.pdf">2027–2028 tariff order (PDF)</a>
  */
 @Reusable
 public class HotWaterPricesProvider {
@@ -31,10 +34,10 @@ public class HotWaterPricesProvider {
         Price.of(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 9, 30), 31771),
         Price.of(LocalDate.of(2026, 10, 1), LocalDate.of(2026, 11, 30), 37780),
         Price.of(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31), 38475),
-        Price.of(LocalDate.of(2027, 1, 1), LocalDate.of(2027, 6, 30), 37780),
-        Price.of(LocalDate.of(2027, 7, 1), LocalDate.of(2027, 12, 31), 40172),
-        Price.of(LocalDate.of(2028, 1, 1), LocalDate.of(2028, 6, 30), 40172),
-        Price.of(LocalDate.of(2028, 7, 1), LocalDate.of(2028, 12, 31), 42482)
+        Price.of(LocalDate.of(2027, 1, 1), LocalDate.of(2027, 6, 30), 38475),
+        Price.of(LocalDate.of(2027, 7, 1), LocalDate.of(2027, 12, 31), 41923),
+        Price.of(LocalDate.of(2028, 1, 1), LocalDate.of(2028, 6, 30), 41923),
+        Price.of(LocalDate.of(2028, 7, 1), LocalDate.of(2028, 12, 31), 44510)
     };
 
     @Inject

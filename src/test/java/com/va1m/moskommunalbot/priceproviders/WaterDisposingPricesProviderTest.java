@@ -23,17 +23,17 @@ class WaterDisposingPricesProviderTest {
         "2026-11-30, 6024",
         "2026-12-01, 6235",
         "2026-12-31, 6235",
-        "2027-01-01, 6024",
-        "2027-06-30, 6024",
-        "2027-07-01, 6265",
-        "2027-12-31, 6265",
-        "2028-01-01, 6265",
-        "2028-06-30, 6265",
-        "2028-07-01, 6516",
-        "2028-12-31, 6516"
+        "2027-01-01, 6235",
+        "2027-06-30, 6235",
+        "2027-07-01, 6677",
+        "2027-12-31, 6677",
+        "2028-01-01, 6677",
+        "2028-06-30, 6677",
+        "2028-07-01, 6944",
+        "2028-12-31, 6944"
     })
     void shouldProvideApprovedResidentialTariff(LocalDate date, int expectedKopecks) {
-        // Order ДПР-ТР-234/26, appendix 4, row 1 (VAT included).
+        // Orders ДПР-ТР-234/26 (2026) and ДПР-ТР-419/26 (2027–2028), residential rates with VAT.
         assertThat(Stream.of(provider.provide())
             .filter(price -> !date.isBefore(price.getSince()) && !date.isAfter(price.getTill())))
             .singleElement()
